@@ -15,6 +15,7 @@
     ./tls.nix
     ../../modules/enroll.nix
     ./identity.nix
+    ./monitoring.nix
     ./deployment.nix
     ./hardening.nix
   ];

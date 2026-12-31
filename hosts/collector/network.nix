@@ -69,6 +69,9 @@ in
       # the TLS endpoint (docs/backlog.md).
       ip saddr { ${n.truenasIp}, ${n.adminLanCidr}, ${n.homeLanCidr} } tcp dport ${toString site.api.port} accept comment "collector:api"
 
+      # Host metrics scraped by ahara-nas over the gateway-declared flow.
+      ip saddr ${n.truenasIp} tcp dport 9100 accept comment "collector:node-exporter"
+
       # WiiM MediaServer searches arrive only from the on-link IoT segment.
       ip saddr ${n.homeLanCidr} udp dport ${toString c.wiim.ssdpPort} accept comment "collector:wiim-media-ssdp"
 
