@@ -1,4 +1,6 @@
 # Runs the flake checks inside a nix container so CI needs no nix installer.
+# CI builds the `source` stage and executes ci/checks.json with /dev/kvm;
+# `evaluate` and `test` remain available for local docker builds.
 # Build context is an explicit allowlist of what the flake reads.
 FROM docker.io/nixos/nix:2.31.2 AS source
 WORKDIR /src
@@ -11,7 +13,10 @@ COPY scripts ./scripts
 COPY service ./service
 
 FROM source AS evaluate
-RUN nix --extra-experimental-features "nix-command flakes" flake check --no-build --print-build-logs
+RUN nix --extra-experimental-features "nix-command flakes" flake check --no-build --print-build-logs \
+  && nix --extra-experimental-features "nix-command flakes" build --no-link --print-build-logs \
+     .#checks.x86_64-linux.site-validation \
+     .#checks.x86_64-linux.ahara-collector
 
-FROM source AS test
+FROM evaluate AS test
 RUN nix --extra-experimental-features "nix-command flakes" build .#checks.x86_64-linux.collector-vm --print-build-logs
