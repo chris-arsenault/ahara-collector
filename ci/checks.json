@@ -1,0 +1,24 @@
+{
+  "fast": [
+    ".#checks.x86_64-linux.site-validation",
+    ".#checks.x86_64-linux.ahara-collector"
+  ],
+  "global_globs": [
+    "flake.nix",
+    "flake.lock",
+    "ci/**"
+  ],
+  "vm": [
+    {
+      "name": "collector-vm",
+      "attr": ".#checks.x86_64-linux.collector-vm",
+      "globs": [
+        "hosts/collector/**",
+        "service/**",
+        "modules/**",
+        "lib/**",
+        "tests/collector-vm.nix"
+      ]
+    }
+  ]
+}
